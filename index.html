@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible Collectible Cards</title>
+    <meta name="description" content="Collectible trading cards featuring heroes and figures from the Holy Bible">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <header id="app-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo-icon">✝</div>
+                <div>
+                    <h1>Bible Collectible Cards</h1>
+                    <p class="subtitle">Heroes of the Faith</p>
+                </div>
+            </div>
+            <div class="collection-counter">
+                <span id="collected-count">0</span> / <span id="total-count">0</span>
+                <small>Collected</small>
+            </div>
+        </div>
+    </header>
+
+    <nav id="filters">
+        <div class="filter-row">
+            <div class="filter-group">
+                <label>Category</label>
+                <div class="filter-buttons" id="category-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="Divine">Divine</button>
+                    <button class="filter-btn" data-filter="Theotokos">Theotokos</button>
+                    <button class="filter-btn" data-filter="Patriarch">Patriarch</button>
+                    <button class="filter-btn" data-filter="Prophet">Prophet</button>
+                    <button class="filter-btn" data-filter="King">King</button>
+                    <button class="filter-btn" data-filter="Leader">Leader</button>
+                    <button class="filter-btn" data-filter="Apostle">Apostle</button>
+                    <button class="filter-btn" data-filter="Judge">Judge</button>
+                    <button class="filter-btn" data-filter="Heroine">Heroine</button>
+                    <button class="filter-btn" data-filter="Matriarch">Matriarch</button>
+                    <button class="filter-btn" data-filter="Martyr">Martyr</button>
+                    <button class="filter-btn" data-filter="Saint">Saint</button>
+                    <button class="filter-btn" data-filter="Archangel">Archangel</button>
+                    <button class="filter-btn" data-filter="Priest">Priest</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label>Rarity</label>
+                <div class="filter-buttons" id="rarity-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn rarity-legendary" data-filter="Legendary">Legendary</button>
+                    <button class="filter-btn rarity-epic" data-filter="Epic">Epic</button>
+                    <button class="filter-btn rarity-rare" data-filter="Rare">Rare</button>
+                    <button class="filter-btn rarity-uncommon" data-filter="Uncommon">Uncommon</button>
+                </div>
+            </div>
+        </div>
+        <div class="search-row">
+            <input type="text" id="search-input" placeholder="Search characters..." autocomplete="off">
+        </div>
+    </nav>
+
+    <main id="card-grid"></main>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div id="modal-card-container"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
