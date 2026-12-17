@@ -520,3 +520,103 @@ h1 {
 .card.flipping {
     transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
+
+/* ========== DIVINE SPECIAL / HOLO CHASE CARD (#001 JESUS CHRIST) ========== */
+@keyframes divineHoloSweep {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes divineBorderGlow {
+    0%, 100% { box-shadow: 0 0 22px rgba(255, 215, 0, 0.45), 0 8px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 223, 100, 0.85); }
+    50%      { box-shadow: 0 0 36px rgba(255, 215, 0, 0.78), 0 8px 38px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 245, 190, 1); }
+}
+
+.card-wrapper[data-category="Divine"] .card-front {
+    background: linear-gradient(135deg, #fffdf4 0%, #f9e8b2 25%, #fff9e6 50%, #f3d586 75%, #fffcf0 100%);
+    border: 2px solid #e5b83b;
+    animation: divineBorderGlow 3.2s ease-in-out infinite;
+}
+
+.card-wrapper[data-category="Divine"] .card-front::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        118deg,
+        transparent 10%,
+        rgba(255, 215, 0, 0.22) 25%,
+        rgba(255, 160, 220, 0.14) 36%,
+        rgba(120, 235, 255, 0.16) 46%,
+        rgba(255, 248, 200, 0.34) 52%,
+        rgba(210, 150, 255, 0.14) 60%,
+        rgba(255, 215, 0, 0.20) 72%,
+        transparent 88%
+    );
+    background-size: 260% 260%;
+    animation: divineHoloSweep 5.5s ease-in-out infinite;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 9;
+    border-radius: var(--card-radius);
+}
+
+.card-wrapper[data-category="Divine"] .card-front::after {
+    opacity: 0.55;
+    background: linear-gradient(
+        var(--holo-angle, 130deg),
+        transparent 0%,
+        rgba(255, 215, 0, 0.18) 20%,
+        rgba(255, 120, 180, 0.12) 38%,
+        rgba(100, 220, 255, 0.14) 55%,
+        rgba(255, 245, 170, 0.22) 72%,
+        transparent 100%
+    );
+    mix-blend-mode: screen;
+}
+
+.card-wrapper[data-category="Divine"]:hover .card-front::after {
+    opacity: 0.95;
+}
+
+.card-wrapper[data-category="Divine"] .card-image-area {
+    border: 2px solid #d4a024;
+    box-shadow: 0 0 14px rgba(218, 165, 32, 0.45);
+}
+
+.card-wrapper[data-category="Divine"] .card-category-strip {
+    background: linear-gradient(90deg, #9e6f08 0%, #daa520 30%, #ffe066 50%, #daa520 70%, #9e6f08 100%) !important;
+    color: #1f1400;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    letter-spacing: 3px;
+}
+
+.card-wrapper[data-category="Divine"] .card-name-area {
+    background: transparent;
+}
+
+.card-wrapper[data-category="Divine"] .card-name {
+    background: linear-gradient(135deg, #3b2400 0%, #8a5a00 45%, #3b2400 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.card-wrapper[data-category="Divine"] .card-title-sub {
+    color: #7c5c1c;
+    font-weight: 600;
+}
+
+.card-wrapper[data-category="Divine"] .card-back {
+    background: linear-gradient(155deg, #fffdf5 0%, #fbf0ce 45%, #fff9e8 100%);
+    border: 2px solid #e5b83b;
+    box-shadow: 0 0 24px rgba(255, 215, 0, 0.4), 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.card-wrapper[data-category="Divine"] .sparkle {
+    background: #fff7cc;
+    box-shadow: 0 0 6px 2px rgba(255, 215, 0, 0.9);
+    width: 5px;
+    height: 5px;
+}
