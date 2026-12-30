@@ -360,7 +360,56 @@ const DIRECT_BIO_LINKS = {
     'saint-clement-of-alexandria':  { label: '☦ Read Biography (St. Clement)', url: 'https://en.wikipedia.org/wiki/Clement_of_Alexandria' }
 };
 
+// Curated Introduction / Story-Start chapters for Biblical figures whose card quote comes later in their life
+const BIBLE_INTRO_CHAPTERS = {
+    'jesus-christ':         { ref: 'John 1',            version: 'NKJV' },
+    'moses':                { ref: 'Exodus 2-3',        version: 'NKJV' },
+    'abraham':              { ref: 'Genesis 12',        version: 'NKJV' },
+    'king-david':           { ref: '1 Samuel 16-17',    version: 'NKJV' },
+    'elijah':               { ref: '1 Kings 17',        version: 'NKJV' },
+    'daniel':               { ref: 'Daniel 1',          version: 'NKJV' },
+    'solomon':              { ref: '1 Kings 3',         version: 'NKJV' },
+    'joseph':               { ref: 'Genesis 37',        version: 'NKJV' },
+    'samson':               { ref: 'Judges 13-14',      version: 'NKJV' },
+    'esther':               { ref: 'Esther 2',          version: 'NKJV' },
+    'isaiah':               { ref: 'Isaiah 6',          version: 'NKJV' },
+    'jonah':                { ref: 'Jonah 1',           version: 'NKJV' },
+    'jacob':                { ref: 'Genesis 25',        version: 'NKJV' },
+    'elisha':               { ref: '1 Kings 19',        version: 'NKJV' },
+    'deborah':              { ref: 'Judges 4',          version: 'NKJV' },
+    'nehemiah':             { ref: 'Nehemiah 1',        version: 'NKJV' },
+    'eve':                  { ref: 'Genesis 2',         version: 'NKJV' },
+    'isaac':                { ref: 'Genesis 21',        version: 'NKJV' },
+    'miriam':               { ref: 'Exodus 2',          version: 'NKJV' },
+    'ezekiel':              { ref: 'Ezekiel 1-2',       version: 'NKJV' },
+    'micah':                { ref: 'Micah 1',           version: 'NKJV' },
+    'caleb':                { ref: 'Numbers 13-14',     version: 'NKJV' },
+    'martha':               { ref: 'Luke 10',           version: 'NKJV' },
+    'aaron':                { ref: 'Exodus 4',          version: 'NKJV' },
+    'king-hezekiah':        { ref: '2 Kings 18',        version: 'NKJV' },
+    'melchizedek':          { ref: 'Genesis 14',        version: 'NKJV' },
+    'hosea':                { ref: 'Hosea 1',           version: 'NKJV' },
+    'amos':                 { ref: 'Amos 1',            version: 'NKJV' },
+    'habakkuk':             { ref: 'Habakkuk 1',        version: 'NKJV' },
+    'zechariah':            { ref: 'Zechariah 1',       version: 'NKJV' },
+    'malachi':              { ref: 'Malachi 1',         version: 'NKJV' },
+    'jael':                 { ref: 'Judges 4',          version: 'NKJV' },
+    'priscilla-and-aquila': { ref: 'Acts 18',           version: 'NKJV' },
+    'judith':               { ref: 'Judith 8',          version: 'NRSVCE' },
+    'tobit':                { ref: 'Tobit 1',           version: 'NRSVCE' },
+    'jonathan':             { ref: '1 Samuel 14',       version: 'NKJV' },
+    'joel':                 { ref: 'Joel 1',            version: 'NKJV' },
+    'zephaniah':            { ref: 'Zephaniah 1',       version: 'NKJV' },
+    'zipporah':             { ref: 'Exodus 2',          version: 'NKJV' },
+    'king-jehoshaphat':     { ref: '2 Chronicles 17',   version: 'NKJV' }
+};
+
 function getBibleChapterInfo(card) {
+    const curated = BIBLE_INTRO_CHAPTERS[card.slug];
+    if (curated) {
+        const url = `https://www.biblegateway.com/passage/?search=${encodeURIComponent(curated.ref)}&version=${curated.version}`;
+        return { chapterRef: curated.ref, version: curated.version, url, isIntro: true };
+    }
     const bibleMatch = card.reference.match(/^((?:[1-3]\s+)?[A-Za-z]+(?:\s+[A-Za-z]+)?)\s+(\d+)(?::\d+(?:-\d+)?)?$/);
     if (!bibleMatch) return null;
     const book = bibleMatch[1];
@@ -371,7 +420,7 @@ function getBibleChapterInfo(card) {
         || (book === 'Daniel' && chap >= 13);
     const version = isDeuterocanon ? 'NRSVCE' : 'NKJV';
     const url = `https://www.biblegateway.com/passage/?search=${encodeURIComponent(chapterRef)}&version=${version}`;
-    return { chapterRef, version, url };
+    return { chapterRef, version, url, isIntro: false };
 }
 
 // Primary destination encoded directly into each card's scannable QR code
@@ -408,7 +457,8 @@ function getFullReadingLinks(card) {
     const links = [];
     const bible = getBibleChapterInfo(card);
     if (bible) {
-        links.push(`<a class="reading-ext-btn bible-btn" href="${bible.url}" target="_blank" rel="noopener noreferrer">📖 Read ${bible.chapterRef} (${bible.version})</a>`);
+        const prefix = bible.isIntro ? 'Start Story:' : 'Read';
+        links.push(`<a class="reading-ext-btn bible-btn" href="${bible.url}" target="_blank" rel="noopener noreferrer">📖 ${prefix} ${bible.chapterRef} (${bible.version})</a>`);
     }
     const synax = SYNAXARIUM_LINKS[card.slug];
     if (synax) {
