@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bible Collectible Cards</title>
-    <meta name="description" content="Collectible trading cards featuring heroes and figures from the Holy Bible">
+    <meta name="description" content="Collectible and playable trading cards featuring 153 heroes and saints of the Holy Bible and Coptic Orthodox tradition">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,63 +17,191 @@
                 <div class="logo-icon">✝</div>
                 <div>
                     <h1>Bible Collectible Cards</h1>
-                    <p class="subtitle">Heroes of the Faith</p>
+                    <p class="subtitle">Heroes of the Faith · Collect &amp; Play</p>
                 </div>
             </div>
-            <div class="collection-counter">
-                <span id="collected-count">0</span> / <span id="total-count">0</span>
-                <small>Collected</small>
+
+            <div class="header-controls">
+                <div class="mode-switcher" role="tablist" aria-label="App Mode">
+                    <button class="mode-btn active" id="mode-collection-btn" data-mode="collection" role="tab" aria-selected="true">
+                        <span>📚</span> Collection
+                    </button>
+                    <button class="mode-btn" id="mode-battle-btn" data-mode="battle" role="tab" aria-selected="false">
+                        <span>⚔</span> 1v1 Battle
+                    </button>
+                </div>
+                <div class="collection-counter">
+                    <span id="collected-count">0</span> / <span id="total-count">0</span>
+                    <small>Cards</small>
+                </div>
             </div>
         </div>
     </header>
 
-    <nav id="filters">
-        <div class="filter-row">
-            <div class="filter-group">
-                <label>Category</label>
-                <div class="filter-buttons" id="category-filters">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="Divine">Divine</button>
-                    <button class="filter-btn" data-filter="Theotokos">Theotokos</button>
-                    <button class="filter-btn" data-filter="Patriarch">Patriarch</button>
-                    <button class="filter-btn" data-filter="Prophet">Prophet</button>
-                    <button class="filter-btn" data-filter="King">King</button>
-                    <button class="filter-btn" data-filter="Leader">Leader</button>
-                    <button class="filter-btn" data-filter="Apostle">Apostle</button>
-                    <button class="filter-btn" data-filter="Judge">Judge</button>
-                    <button class="filter-btn" data-filter="Heroine">Heroine</button>
-                    <button class="filter-btn" data-filter="Matriarch">Matriarch</button>
-                    <button class="filter-btn" data-filter="Martyr">Martyr</button>
-                    <button class="filter-btn" data-filter="Saint">Saint</button>
-                    <button class="filter-btn" data-filter="Archangel">Archangel</button>
-                    <button class="filter-btn" data-filter="Priest">Priest</button>
+    <!-- ==================== COLLECTION VIEW ==================== -->
+    <section id="collection-view">
+        <nav id="filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Category</label>
+                    <div class="filter-buttons" id="category-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="Divine">Divine</button>
+                        <button class="filter-btn" data-filter="Theotokos">Theotokos</button>
+                        <button class="filter-btn" data-filter="Patriarch">Patriarch</button>
+                        <button class="filter-btn" data-filter="Prophet">Prophet</button>
+                        <button class="filter-btn" data-filter="King">King</button>
+                        <button class="filter-btn" data-filter="Leader">Leader</button>
+                        <button class="filter-btn" data-filter="Apostle">Apostle</button>
+                        <button class="filter-btn" data-filter="Judge">Judge</button>
+                        <button class="filter-btn" data-filter="Heroine">Heroine</button>
+                        <button class="filter-btn" data-filter="Matriarch">Matriarch</button>
+                        <button class="filter-btn" data-filter="Martyr">Martyr</button>
+                        <button class="filter-btn" data-filter="Saint">Saint</button>
+                        <button class="filter-btn" data-filter="Archangel">Archangel</button>
+                        <button class="filter-btn" data-filter="Priest">Priest</button>
+                    </div>
+                </div>
+                <div class="filter-group filter-group-compact">
+                    <label>Rarity</label>
+                    <div class="filter-buttons" id="rarity-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn rarity-legendary" data-filter="Legendary">Legendary</button>
+                        <button class="filter-btn rarity-epic" data-filter="Epic">Epic</button>
+                        <button class="filter-btn rarity-rare" data-filter="Rare">Rare</button>
+                        <button class="filter-btn rarity-uncommon" data-filter="Uncommon">Uncommon</button>
+                    </div>
+                </div>
+                <div class="filter-group filter-group-compact">
+                    <label>Finish / Holo</label>
+                    <div class="filter-buttons" id="holo-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn holo-pill" data-filter="holos">✨ All Holos</button>
+                        <button class="filter-btn" data-filter="divine">Divine Gold</button>
+                        <button class="filter-btn" data-filter="celestial">Celestial</button>
+                        <button class="filter-btn" data-filter="legendary">Prism Holo</button>
+                        <button class="filter-btn" data-filter="foil">Foil</button>
+                    </div>
                 </div>
             </div>
-            <div class="filter-group">
-                <label>Rarity</label>
-                <div class="filter-buttons" id="rarity-filters">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn rarity-legendary" data-filter="Legendary">Legendary</button>
-                    <button class="filter-btn rarity-epic" data-filter="Epic">Epic</button>
-                    <button class="filter-btn rarity-rare" data-filter="Rare">Rare</button>
-                    <button class="filter-btn rarity-uncommon" data-filter="Uncommon">Uncommon</button>
+            <div class="search-row">
+                <input type="text" id="search-input" placeholder="Search character, title, ability, or verse..." autocomplete="off">
+                <span class="tip-hint">Tap any card to flip · Tap QR on back for full story</span>
+            </div>
+        </nav>
+
+        <main id="card-grid"></main>
+    </section>
+
+    <!-- ==================== 1v1 BATTLE ARENA ==================== -->
+    <section id="battle-view" class="hidden" aria-label="1v1 Card Battle Mode">
+        <div class="battle-shell">
+            <div class="battle-setup-bar">
+                <div class="battle-title-block">
+                    <h2>⚔ 1v1 Faith Duel</h2>
+                    <p>Play using your full 153-card collectible deck — choose a gift stat and trigger Special Abilities!</p>
+                </div>
+                <div class="battle-options">
+                    <label class="battle-select-wrap">
+                        <span>Rules</span>
+                        <select id="battle-rules">
+                            <option value="dice" selected>🎲 Dice Duel (d6 + 6 Wild)</option>
+                            <option value="pick">🎯 Classic Call (Pick Stat)</option>
+                        </select>
+                    </label>
+                    <label class="battle-select-wrap">
+                        <span>Rounds</span>
+                        <select id="battle-rounds">
+                            <option value="5" selected>5 Rounds (Quick)</option>
+                            <option value="7">7 Rounds (Classic)</option>
+                            <option value="10">10 Rounds (Full)</option>
+                        </select>
+                    </label>
+                    <label class="battle-select-wrap">
+                        <span>Deck</span>
+                        <select id="battle-deck">
+                            <option value="all" selected>All 153 Cards</option>
+                            <option value="holos">✨ Holos Only (31)</option>
+                            <option value="ot">Old Testament Heroes</option>
+                            <option value="nt">New Testament &amp; Saints</option>
+                        </select>
+                    </label>
+                    <button id="battle-new-btn" class="gold-action-btn">Deal New Match</button>
                 </div>
             </div>
-        </div>
-        <div class="search-row">
-            <input type="text" id="search-input" placeholder="Search characters..." autocomplete="off">
-        </div>
-    </nav>
 
-    <main id="card-grid"></main>
+            <div class="battle-hud">
+                <div class="hud-score player-score">
+                    <span class="hud-label">You</span>
+                    <strong id="p1-score">0</strong>
+                    <span class="hud-buff" id="p1-buff"></span>
+                </div>
+                <div class="hud-center">
+                    <div class="round-pill" id="battle-round-label">Round 1 / 5</div>
+                    <div class="turn-indicator" id="battle-turn-label">Your turn — pick a stat!</div>
+                </div>
+                <div class="hud-score cpu-score">
+                    <span class="hud-label">Opponent</span>
+                    <strong id="p2-score">0</strong>
+                    <span class="hud-buff" id="p2-buff"></span>
+                </div>
+            </div>
 
-    <div id="modal-overlay" class="modal-overlay">
-        <div class="modal-content">
-            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="battle-stage" id="battle-stage">
+                <!-- Player Card Slot -->
+                <div class="battle-slot">
+                    <div class="slot-caption">Your Card</div>
+                    <div id="p1-card-slot" class="battle-card-slot"></div>
+                </div>
+
+                <!-- Center Action / Resolution Column -->
+                <div class="battle-center-col">
+                    <div class="vs-medallion">VS</div>
+                    <div id="battle-dice-panel" class="dice-panel">
+                        <div id="battle-dice-cube" class="dice-cube" aria-live="polite">🎲</div>
+                        <button id="battle-roll-btn" class="gold-action-btn">🎲 Roll Dice</button>
+                        <div class="dice-legend">
+                            1 Courage · 2 Wisdom · 3 Leadership<br>
+                            4 Compassion · 5 Miracles · <strong>6 Wild (Each Picks!)</strong>
+                        </div>
+                    </div>
+                    <div id="battle-peek-wrap" class="hidden">
+                        <button id="battle-peek-btn" class="peek-btn">👁 Use Prophetic Sight (Peek)</button>
+                    </div>
+                    <div id="battle-result-box" class="battle-result-box">
+                        <p class="battle-prompt">Roll the die or choose a stat to challenge!</p>
+                    </div>
+                    <button id="battle-next-btn" class="gold-action-btn hidden">Next Round →</button>
+                </div>
+
+                <!-- Opponent Card Slot -->
+                <div class="battle-slot">
+                    <div class="slot-caption">Opponent Card</div>
+                    <div id="p2-card-slot" class="battle-card-slot"></div>
+                </div>
+            </div>
+
+            <!-- Match Summary -->
+            <div id="battle-summary" class="battle-summary hidden"></div>
+
+            <!-- Ability Legend -->
+            <details class="ability-guide">
+                <summary>✦ Special Ability Mechanics Guide (11 Archetypes)</summary>
+                <div id="ability-guide-grid" class="ability-guide-grid"></div>
+            </details>
+        </div>
+    </section>
+
+    <!-- ==================== STORY & QR MODAL ==================== -->
+    <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="story-name">
+        <div class="modal-content story-modal-content">
+            <button class="modal-close" id="modal-close" aria-label="Close Story">&times;</button>
             <div id="modal-card-container"></div>
         </div>
     </div>
 
+    <script src="qr.js"></script>
+    <script src="cards-data.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
